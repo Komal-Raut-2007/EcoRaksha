@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECO-RAKSHAK - Admin Panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1F2937 0%, #111827 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: white;
+            padding: 48px;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 420px;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .login-logo {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .login-logo i {
+            font-size: 64px;
+            color: #10B981;
+            margin-bottom: 16px;
+        }
+
+        .login-logo h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 28px;
+            color: #059669;
+            margin-bottom: 8px;
+        }
+
+        .login-logo p {
+            color: #6B7280;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #1F2937;
+            font-size: 14px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6B7280;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 14px 14px 14px 48px;
+            border: 2px solid #E5E7EB;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        .input-wrapper input:focus {
+            outline: none;
+            border-color: #10B981;
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.35);
+        }
+
+        .login-footer {
+            text-align: center;
+            margin-top: 24px;
+            color: #6B7280;
+            font-size: 13px;
+        }
+
+        .login-footer a {
+            color: #10B981;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .error-msg {
+            background: #FEE2E2;
+            color: #DC2626;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            display: none;
+        }
+
+        .error-msg.show {
+            display: block;
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            display: none;
+            width: 100%;
+            max-width: 1400px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .dashboard.active {
+            display: block;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        .dashboard-header {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            padding: 24px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .dashboard-header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .dashboard-header-left i {
+            font-size: 32px;
+        }
+
+        .dashboard-header-left h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 24px;
+        }
+
+        .logout-btn {
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            padding: 20px 32px;
+            background: #F9FAFB;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            background: transparent;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            color: #6B7280;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .tab-btn:hover {
+            background: #D1FAE5;
+            color: #059669;
+        }
+
+        .tab-btn.active {
+            background: #10B981;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 32px;
+            animation: fadeIn 0.3s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid #E5E7EB;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-header h2 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #10B981;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #059669;
+        }
+
+        .btn-danger {
+            background: #EF4444;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #DC2626;
+        }
+
+        .btn-secondary {
+            background: #E5E7EB;
+            color: #1F2937;
+        }
+
+        .btn-secondary:hover {
+            background: #D1D5DB;
+        }
+
+        /* Table */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        th {
+            background: #F9FAFB;
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #6B7280;
+        }
+
+        tr:hover {
+            background: #F9FAFB;
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #10B981;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        /* Form */
+        .add-form {
+            padding: 24px;
+            background: #F9FAFB;
+            border-bottom: 1px solid #E5E7EB;
+            display: none;
+        }
+
+        .add-form.show {
+            display: block;
+        }
+
+        .add-form h3 {
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .form-row input,
+        .form-row textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #E5E7EB;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .form-row input:focus,
+        .form-row textarea:focus {
+            outline: none;
+            border-color: #10B981;
+        }
+
+        .form-row textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        /* Videos Grid */
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 24px;
+        }
+
+        .video-card {
+            background: #F9FAFB;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .video-wrapper {
+            aspect-ratio: 16/9;
+        }
+
+        .video-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-info {
+            padding: 16px;
+        }
+
+        .video-info h4 {
+            margin-bottom: 8px;
+        }
+
+        .video-info p {
+            color: #6B7280;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        /* Materials Grid */
+        .ideas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 24px;
+        }
+
+        .material-card {
+            background: #F9FAFB;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .material-image {
+            height: 140px;
+            background: linear-gradient(135deg, #D1FAE5 0%, #F0FDF4 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+
+        .material-info {
+            padding: 16px;
+        }
+
+        .material-info h4 {
+            margin-bottom: 8px;
+        }
+
+        .material-info p {
+            color: #6B7280;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .material-badges {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .category-badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .category-badge.plastic { background: #FEE2E2; color: #DC2626; }
+        .category-badge.paper { background: #DBEAFE; color: #2563EB; }
+        .category-badge.glass { background: #D1FAE5; color: #059669; }
+        .category-badge.metal { background: #FEF3C7; color: #D97706; }
+        .category-badge.organic { background: #FEF3C7; color: #65A30D; }
+
+        .difficulty-badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .difficulty-badge.easy { background: #D1FAE5; color: #059669; }
+        .difficulty-badge.medium { background: #FEF3C7; color: #D97706; }
+        .difficulty-badge.hard { background: #FEE2E2; color: #DC2626; }
+
+        /* Centers List */
+        .centers-list {
+            padding: 24px;
+        }
+
+        .center-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: #F9FAFB;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+
+        .center-info h4 {
+            margin-bottom: 4px;
+        }
+
+        .center-info p {
+            color: #6B7280;
+            font-size: 13px;
+        }
+
+        .materials {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+
+        .material-badge {
+            padding: 4px 10px;
+            background: #D1FAE5;
+            color: #059669;
+            border-radius: 20px;
+            font-size: 11px;
+        }
+
+        /* Back Link */
+        .back-link {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            padding: 12px 24px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            text-decoration: none;
+            color: #10B981;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-link:hover {
+            background: #F0FDF4;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .dashboard-header {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+            
+            .tabs {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div class="login-card" id="loginCard">
+        <div class="login-logo">
+            <i class="fas fa-user-shield"></i>
+            <h1>Admin Panel</h1>
+            <p>ECO-RAKSHAK Management System</p>
+        </div>
+        <div class="error-msg" id="errorMsg">Invalid username or password!</div>
+        <form id="loginForm">
+            <div class="form-group">
+                <label>Admin Username</label>
+                <div class="input-wrapper">
+                    <input type="text" id="username" placeholder="admin" required>
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <div class="input-wrapper">
+                    <input type="password" id="password" placeholder="123" required>
+                    <i class="fas fa-lock"></i>
+                </div>
+            </div>
+            <button type="submit" class="login-btn">
+                <i class="fas fa-sign-in-alt"></i>
+                Login as Admin
+            </button>
+        </form>
+        <div class="login-footer">
+            <p style="color: #10B981; font-weight: 600;">Username: admin | Password: 123</p>
+            <p style="margin-top: 10px;"><a href="index.html"><i class="fas fa-arrow-left"></i> Back to User Login</a></p>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard" id="dashboard">
+        <div class="dashboard-header">
+            <div class="dashboard-header-left">
+                <i class="fas fa-leaf"></i>
+                <h1>ECO-RAKSHAK Admin</h1>
+            </div>
+            <button class="logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('users')">
+                <i class="fas fa-users"></i> Users
+            </button>
+            <button class="tab-btn" onclick="showTab('materials')">
+                <i class="fas fa-recycle"></i> Materials
+            </button>
+            <button class="tab-btn" onclick="showTab('videos')">
+                <i class="fas fa-video"></i> Videos
+            </button>
+            <button class="tab-btn" onclick="showTab('centers')">
+                <i class="fas fa-map-marker-alt"></i> Centers
+            </button>
+        </div>
+
+        <!-- Users Tab -->
+        <div class="tab-content active" id="usersTab">
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-users"></i> User Management</h2>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Avatar</th>
+                                <th>Name</th>
+                                <th>Score</th>
+                                <th>Waste Reduced</th>
+                                <th>Reports</th>
+                                <th>CO2 Saved</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Videos Tab -->
+        <div class="tab-content" id="videosTab">
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-video"></i> Manage Reuse Idea Videos</h2>
+                    <button class="btn btn-primary" onclick="toggleVideoForm()">
+                        <i class="fas fa-plus"></i> Add Video
+                    </button>
+                </div>
+                <div class="add-form" id="videoForm">
+                    <h3>Add New Video</h3>
+                    <div class="form-row">
+                        <div>
+                            <label>Video Title</label>
+                            <input type="text" id="videoTitle" placeholder="Enter video title">
+                        </div>
+                        <div>
+                            <label>YouTube Video ID</label>
+                            <input type="text" id="videoId" placeholder="e.g., dQw4w9WgXcQ">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div style="grid-column: span 2;">
+                            <label>Description</label>
+                            <textarea id="videoDesc" placeholder="Enter video description"></textarea>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-primary" onclick="addVideo()">
+                            <i class="fas fa-save"></i> Save Video
+                        </button>
+                        <button class="btn btn-secondary" onclick="toggleVideoForm()">
+                            <i class="fas fa-times"></i> Cancel
+                        </button>
+                    </div>
+                </div>
+                <div class="videos-grid" id="videosGrid">
+                </div>
+            </div>
+        </div>
+
+        <!-- Materials Tab -->
+        <div class="tab-content" id="materialsTab">
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-recycle"></i> Manage Reuse Ideas Materials</h2>
+                    <button class="btn btn-primary" onclick="toggleMaterialForm()">
+                        <i class="fas fa-plus"></i> Add Material
+                    </button>
+                </div>
+                <div class="add-form" id="materialForm">
+                    <h3>Add New Reuse Idea</h3>
+                    <div class="form-row">
+                        <div>
+                            <label>Material Name</label>
+                            <input type="text" id="materialName" placeholder="e.g., Plastic Bottle">
+                        </div>
+                        <div>
+                            <label>Category</label>
+                            <select id="materialCategory" style="width: 100%; padding: 12px 16px; border: 2px solid #E5E7EB; border-radius: 8px; font-size: 14px;">
+                                <option value="plastic">Plastic</option>
+                                <option value="paper">Paper</option>
+                                <option value="glass">Glass</option>
+                                <option value="metal">Metal</option>
+                                <option value="organic">Organic</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div>
+                            <label>Difficulty</label>
+                            <select id="materialDifficulty" style="width: 100%; padding: 12px 16px; border: 2px solid #E5E7EB; border-radius: 8px; font-size: 14px;">
+                                <option value="easy">Easy</option>
+                                <option value="medium">Medium</option>
+                                <option value="hard">Hard</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Emoji Icon</label>
+                            <input type="text" id="materialIcon" placeholder="e.g., 🧴" maxlength="2">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div style="grid-column: span 2;">
+                            <label>Description</label>
+                            <textarea id="materialDesc" placeholder="Describe how to reuse this material..."></textarea>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-primary" onclick="addMaterial()">
+                            <i class="fas fa-save"></i> Save Material
+                        </button>
+                        <button class="btn btn-secondary" onclick="toggleMaterialForm()">
+                            <i class="fas fa-times"></i> Cancel
+                        </button>
+                    </div>
+                </div>
+                <div class="ideas-grid" id="materialsGrid">
+                </div>
+            </div>
+        </div>
+
+        <!-- Centers Tab -->
+        <div class="tab-content" id="centersTab">
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-map-marker-alt"></i> Manage Recycling Centers</h2>
+                    <button class="btn btn-primary" onclick="toggleCenterForm()">
+                        <i class="fas fa-plus"></i> Add Center
+                    </button>
+                </div>
+                <div class="add-form" id="centerForm">
+                    <h3>Add New Recycling Center</h3>
+                    <div class="form-row">
+                        <div>
+                            <label>Center Name</label>
+                            <input type="text" id="centerName" placeholder="Enter center name">
+                        </div>
+                        <div>
+                            <label>Address</label>
+                            <input type="text" id="centerAddress" placeholder="Enter address">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div>
+                            <label>Distance (km)</label>
+                            <input type="number" id="centerDistance" placeholder="e.g., 2.5">
+                        </div>
+                        <div>
+                            <label>Operating Hours</label>
+                            <input type="text" id="centerHours" placeholder="e.g., Mon-Sat: 9AM-6PM">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div style="grid-column: span 2;">
+                            <label>Materials Accepted (comma separated)</label>
+                            <input type="text" id="centerMaterials" placeholder="e.g., Plastic, Paper, Glass">
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-primary" onclick="addCenter()">
+                            <i class="fas fa-save"></i> Save Center
+                        </button>
+                        <button class="btn btn-secondary" onclick="toggleCenterForm()">
+                            <i class="fas fa-times"></i> Cancel
+                        </button>
+                    </div>
+                </div>
+                <div class="centers-list" id="centersList">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a href="index.html" class="back-link">
+        <i class="fas fa-arrow-left"></i> Back to Website
+    </a>
+
+    <script>
+        // Admin Credentials - Simple login
+        // Username: admin
+        // Password: 123
+
+        // Check if already logged in
+        if (localStorage.getItem('eco_admin_logged_in') === 'true') {
+            document.getElementById('loginCard').style.display = 'none';
+            document.getElementById('dashboard').classList.add('active');
+            loadData();
+        }
+
+        // Login
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            
+            console.log('Login attempt:', username, password);
+            
+            if (username === 'admin' && password === '123') {
+                localStorage.setItem('eco_admin_logged_in', 'true');
+                document.getElementById('loginCard').style.display = 'none';
+                document.getElementById('dashboard').classList.add('active');
+                document.getElementById('errorMsg').classList.remove('show');
+                loadData();
+                alert('Login successful!');
+            } else {
+                document.getElementById('errorMsg').classList.add('show');
+            }
+        });
+
+        function logout() {
+            localStorage.removeItem('eco_admin_logged_in');
+            document.getElementById('loginCard').style.display = 'block';
+            document.getElementById('dashboard').classList.remove('active');
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+        }
+
+        // Tab Navigation
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabName + 'Tab').classList.add('active');
+            event.target.closest('.tab-btn').classList.add('active');
+        }
+
+        function loadData() {
+            renderUsersTable();
+            renderMaterialsGrid();
+            renderVideosGrid();
+            renderCentersList();
+        }
+
+        // Users Management
+        function getUsers() {
+            const stored = localStorage.getItem('eco_registered_users');
+            return stored ? JSON.parse(stored) : [];
+        }
+
+        function saveUsers(users) {
+            localStorage.setItem('eco_registered_users', JSON.stringify(users));
+        }
+
+        function renderUsersTable() {
+            const tbody = document.getElementById('usersTableBody');
+            const users = getUsers();
+            
+            if (users.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 40px; color: #6B7280;">No users registered yet.</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = users.map(user => `
+                <tr>
+                    <td><div class="avatar">${user.avatar || user.name.charAt(0).toUpperCase()}</div></td>
+                    <td><strong>${user.name}</strong></td>
+                    <td>${user.score || 0}</td>
+                    <td>${user.wasteReduced || 0} kg</td>
+                    <td>${user.reportsCount || 0}</td>
+                    <td>${user.co2Saved || 0} kg</td>
+                    <td>
+                        <div class="actions">
+                            <button class="btn btn-secondary" onclick="editUser('${user.name}')">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-danger" onclick="deleteUser('${user.name}')">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function editUser(username) {
+            const users = getUsers();
+            const user = users.find(u => u.name === username);
+            if (!user) return;
+            
+            const newScore = prompt(`Edit score for ${username}:`, user.score || 0);
+            if (newScore !== null) {
+                user.score = parseInt(newScore) || 0;
+                saveUsers(users);
+                renderUsersTable();
+            }
+        }
+
+        function deleteUser(username) {
+            if (confirm(`Delete user "${username}"?`)) {
+                let users = getUsers();
+                users = users.filter(u => u.name !== username);
+                saveUsers(users);
+                renderUsersTable();
+            }
+        }
+
+        // Materials Management
+        function getMaterials() {
+            const stored = localStorage.getItem('eco_materials');
+            return stored ? JSON.parse(stored) : [
+                { name: 'Plastic Bottle', category: 'plastic', difficulty: 'easy', icon: '🧴', desc: 'Transform plastic bottles into beautiful hanging planters for your garden.' },
+                { name: 'Bristle Brush', category: 'plastic', difficulty: 'easy', icon: '🧹', desc: 'Create cleaning brushes from bottle caps for household scrubbing.' },
+                { name: 'Handmade Paper', category: 'paper', difficulty: 'medium', icon: '📚', desc: 'Convert old paper into new handmade paper sheets for crafts.' },
+                { name: 'Candle Holders', category: 'glass', difficulty: 'easy', icon: '🕯️', desc: 'Turn glass jars into elegant candle holders with decorative touches.' },
+                { name: 'Garden Art', category: 'metal', difficulty: 'medium', icon: '🏠', desc: 'Create stunning garden decorations from old metal cans and wire.' },
+                { name: 'BAG Handbags', category: 'plastic', difficulty: 'hard', icon: '🎒', desc: 'Design trendy handbags from plastic bags through weaving technique.' }
+            ];
+        }
+
+        function saveMaterials(materials) {
+            localStorage.setItem('eco_materials', JSON.stringify(materials));
+        }
+
+        function toggleMaterialForm() {
+            document.getElementById('materialForm').classList.toggle('show');
+        }
+
+        function addMaterial() {
+            const name = document.getElementById('materialName').value.trim();
+            const category = document.getElementById('materialCategory').value;
+            const difficulty = document.getElementById('materialDifficulty').value;
+            const icon = document.getElementById('materialIcon').value.trim() || '📦';
+            const desc = document.getElementById('materialDesc').value.trim();
+            
+            if (!name) {
+                alert('Please enter material name');
+                return;
+            }
+            
+            const materials = getMaterials();
+            materials.push({ name, category, difficulty, icon, desc });
+            saveMaterials(materials);
+            renderMaterialsGrid();
+            toggleMaterialForm();
+            document.getElementById('materialName').value = '';
+            document.getElementById('materialIcon').value = '';
+            document.getElementById('materialDesc').value = '';
+        }
+
+        function deleteMaterial(index) {
+            if (confirm('Delete this material?')) {
+                const materials = getMaterials();
+                materials.splice(index, 1);
+                saveMaterials(materials);
+                renderMaterialsGrid();
+            }
+        }
+
+        function renderMaterialsGrid() {
+            const grid = document.getElementById('materialsGrid');
+            const materials = getMaterials();
+            
+            if (materials.length === 0) {
+                grid.innerHTML = '<p style="text-align: center; padding: 40px; color: #6B7280;">No materials added yet.</p>';
+                return;
+            }
+            
+            grid.innerHTML = materials.map((material, index) => `
+                <div class="material-card">
+                    <div class="material-image">${material.icon}</div>
+                    <div class="material-info">
+                        <h4>${material.name}</h4>
+                        <p>${material.desc || 'No description'}</p>
+                        <div class="material-badges">
+                            <span class="category-badge ${material.category}">${material.category.charAt(0).toUpperCase() + material.category.slice(1)}</span>
+                            <span class="difficulty-badge ${material.difficulty}">${material.difficulty.charAt(0).toUpperCase() + material.difficulty.slice(1)}</span>
+                        </div>
+                        <div style="margin-top: 12px;">
+                            <button class="btn btn-danger" onclick="deleteMaterial(${index})" style="padding: 8px 16px; font-size: 12px;">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Videos Management
+        function getVideos() {
+            const stored = localStorage.getItem('eco_videos');
+            return stored ? JSON.parse(stored) : [
+                { id: 'dQw4w9WgXcQ', title: 'DIY Plastic Bottle Planters', desc: 'Learn how to create beautiful planters from plastic bottles' },
+                { id: 'dQw4w9WgXcQ', title: 'Creative Paper Recycling', desc: 'Turn old newspapers into useful items' }
+            ];
+        }
+
+        function saveVideos(videos) {
+            localStorage.setItem('eco_videos', JSON.stringify(videos));
+        }
+
+        function toggleVideoForm() {
+            document.getElementById('videoForm').classList.toggle('show');
+        }
+
+        function deleteVideo(index) {
+            if (confirm('Delete this video?')) {
+                const videos = getVideos();
+                videos.splice(index, 1);
+                saveVideos(videos);
+                renderVideosGrid();
+            }
+        }
+
+        function renderVideosGrid() {
+            const grid = document.getElementById('videosGrid');
+            const videos = getVideos();
+            
+            if (videos.length === 0) {
+                grid.innerHTML = '<p style="text-align: center; padding: 40px; color: #6B7280;">No videos added yet. Click "Add Video" to create one.</p>';
+                return;
+            }
+            
+            grid.innerHTML = videos.map((video, index) => `
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/${video.id}" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <h4>${video.title}</h4>
+                        <p>${video.desc || 'No description'}</p>
+                        <div style="display: flex; gap: 8px;">
+                            <button class="btn btn-secondary" onclick="editVideo(${index})" style="background: #3B82F6; color: white;">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button class="btn btn-danger" onclick="deleteVideo(${index})">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        let editingVideoIndex = -1;
+
+        function editVideo(index) {
+            const videos = getVideos();
+            const video = videos[index];
+            editingVideoIndex = index;
+            
+            document.getElementById('videoTitle').value = video.title;
+            document.getElementById('videoId').value = video.id;
+            document.getElementById('videoDesc').value = video.desc || '';
+            
+            document.getElementById('videoForm').classList.add('show');
+            document.querySelector('#videoForm h3').textContent = 'Edit Video';
+            document.querySelector('#videoForm .btn-primary').textContent = 'Update Video';
+            document.querySelector('#videoForm .btn-primary').innerHTML = '<i class="fas fa-save"></i> Update Video';
+        }
+
+        function toggleVideoForm() {
+            document.getElementById('videoForm').classList.toggle('show');
+            editingVideoIndex = -1;
+            document.querySelector('#videoForm h3').textContent = 'Add New Video';
+            document.querySelector('#videoForm .btn-primary').innerHTML = '<i class="fas fa-save"></i> Save Video';
+            document.getElementById('videoTitle').value = '';
+            document.getElementById('videoId').value = '';
+            document.getElementById('videoDesc').value = '';
+        }
+
+        function addVideo() {
+            const title = document.getElementById('videoTitle').value.trim();
+            const id = document.getElementById('videoId').value.trim();
+            const desc = document.getElementById('videoDesc').value.trim();
+            
+            if (!title || !id) {
+                alert('Please fill in title and video ID');
+                return;
+            }
+            
+            const videos = getVideos();
+            
+            if (editingVideoIndex >= 0) {
+                videos[editingVideoIndex] = { id, title, desc };
+            } else {
+                videos.push({ id, title, desc });
+            }
+            
+            saveVideos(videos);
+            renderVideosGrid();
+            toggleVideoForm();
+        }
+
+        // Centers Management
+        function getCenters() {
+            const stored = localStorage.getItem('eco_centers');
+            return stored ? JSON.parse(stored) : [
+                { name: 'Green Mumbai E-Waste', address: 'Andheri East, Mumbai', distance: '2.3', hours: 'Mon-Sat: 9AM-6PM', materials: ['Electronics', 'Batteries', 'Wires'] },
+                { name: 'EcoPlastic Recyclers', address: 'Borivali West, Mumbai', distance: '4.1', hours: 'Mon-Fri: 8AM-5PM', materials: ['Plastic', 'Polythene'] },
+                { name: 'Glass Forward India', address: 'Thane, Mumbai', distance: '5.8', hours: 'Tue-Sun: 10AM-7PM', materials: ['Glass Bottles', 'Jars'] }
+            ];
+        }
+
+        function saveCenters(centers) {
+            localStorage.setItem('eco_centers', JSON.stringify(centers));
+        }
+
+        function toggleCenterForm() {
+            document.getElementById('centerForm').classList.toggle('show');
+        }
+
+        function addCenter() {
+            const name = document.getElementById('centerName').value.trim();
+            const address = document.getElementById('centerAddress').value.trim();
+            const distance = document.getElementById('centerDistance').value;
+            const hours = document.getElementById('centerHours').value.trim();
+            const materials = document.getElementById('centerMaterials').value.split(',').map(m => m.trim()).filter(m => m);
+            
+            if (!name || !address) {
+                alert('Please fill in name and address');
+                return;
+            }
+            
+            const centers = getCenters();
+            centers.push({ name, address, distance: distance || '0', hours: hours || 'N/A', materials });
+            saveCenters(centers);
+            renderCentersList();
+            toggleCenterForm();
+            document.getElementById('centerName').value = '';
+            document.getElementById('centerAddress').value = '';
+            document.getElementById('centerDistance').value = '';
+            document.getElementById('centerHours').value = '';
+            document.getElementById('centerMaterials').value = '';
+        }
+
+        function deleteCenter(index) {
+            if (confirm('Delete this recycling center?')) {
+                const centers = getCenters();
+                centers.splice(index, 1);
+                saveCenters(centers);
+                renderCentersList();
+            }
+        }
+
+        function renderCentersList() {
+            const list = document.getElementById('centersList');
+            const centers = getCenters();
+            
+            list.innerHTML = centers.map((center, index) => `
+                <div class="center-item">
+                    <div class="center-info">
+                        <h4>${center.name}</h4>
+                        <p><i class="fas fa-map-marker-alt"></i> ${center.address}</p>
+                        <p><i class="fas fa-clock"></i> ${center.hours} | ${center.distance} km</p>
+                        <div class="materials">
+                            ${(center.materials || []).map(m => `<span class="material-badge">${m}</span>`).join('')}
+                        </div>
+                    </div>
+                    <button class="btn btn-danger" onclick="deleteCenter(${index})">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
